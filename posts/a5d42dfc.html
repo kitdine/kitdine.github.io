@@ -101,7 +101,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
 <p>三件事：</p>
 <ol>
-<li><strong>绑模型。</strong> 一个 Spring 容器对应 Dubbo 的一个模块（<code>ModuleModel</code>）。同一个 JVM 里起第二个带 Dubbo 的 Spring 容器，会在同一个 <code>FrameworkModel</code> 下新建一个应用。<code>FrameworkModel</code>、<code>ApplicationModel</code>、<code>ModuleModel</code> 这三层是下一篇导读的主题，这里只要记住：<strong>Spring 容器管的是模块</strong>，后面启动时调的也是模块的部署器。</li>
+<li><strong>绑模型。</strong> 一个 Spring 容器对应 Dubbo 的一个模块（<code>ModuleModel</code>）。同一个 JVM 里起第二个带 Dubbo 的 Spring 容器，会在同一个 <code>FrameworkModel</code> 下新建一个应用。<code>FrameworkModel</code>、<code>ApplicationModel</code>、<code>ModuleModel</code> 这三层是<a href="/posts/1f10fffe.html">下一篇：三层模型和部署器</a>的主题，这里只要记住：<strong>Spring 容器管的是模块</strong>，后面启动时调的也是模块的部署器。</li>
 <li><strong>声明生命周期由外部管。</strong> <code>setLifeCycleManagedExternally(true)</code> 告诉 Dubbo：这个模块什么时候启动、什么时候销毁，由 Spring 说了算。</li>
 <li><strong>注册基础设施 Bean。</strong> <code>registerCommonBeans</code> 把后面要用到的东西一次性注册成角色为 <code>ROLE_INFRASTRUCTURE</code> 的 Bean 定义，包括 <code>ReferenceAnnotationBeanPostProcessor</code>、<code>ReferenceBeanManager</code>、<code>DubboDeployApplicationListener</code>、<code>DubboConfigApplicationListener</code>、<code>DubboConfigBeanInitializer</code>、<code>DubboInfraBeanRegisterPostProcessor</code> 等。<code>ReferenceAnnotationBeanPostProcessor</code> 不是 <code>@DubboComponentScan</code> 注册的，而是在这里，所以只写 <code>@EnableDubboConfig</code> 时 <code>@DubboReference</code> 照样能注入，只是不会扫 <code>@DubboService</code>。</li>
 </ol>
